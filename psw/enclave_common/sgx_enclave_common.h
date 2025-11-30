@@ -378,7 +378,6 @@ uint32_t COMM_API enclave_modify (
     COMM_OUT_OPT uint32_t* enclave_error
 );
 
-#ifdef VALIDATION_HOOKS
 /*
 VALIDATION HOOK: Obtain the file handle associated with the enclave to which an address is mapped.
 
@@ -397,7 +396,6 @@ uint32_t COMM_API enclave_get_file_handle (
     COMM_IN void* virt_addr,
     COMM_OUT_OPT int* enclave_fd
 );
-#endif
 
 #ifdef __cplusplus
 }

@@ -149,6 +149,21 @@ extern "C" sgx_status_t sgx_get_target_info(
     return SGX_SUCCESS;
 }
 
+extern "C" sgx_status_t sgx_get_enclave_base_address(
+	const sgx_enclave_id_t enclave_id,
+	void** base_addr)
+{
+    if (!base_addr)
+        return SGX_ERROR_INVALID_PARAMETER;
+
+    CEnclave* enclave = CEnclavePool::instance()->get_enclave(enclave_id);
+    if (!enclave) {
+        return SGX_ERROR_INVALID_ENCLAVE_ID;
+    }
+    *base_addr = enclave->get_start_address();
+    return SGX_SUCCESS;
+}
+
 
 extern "C" sgx_status_t sgx_create_enclave_from_buffer_ex(uint8_t *buffer,
                                                           uint64_t buffer_size,
@@ -299,9 +314,7 @@ extern "C" sgx_status_t sgx_get_metadata(const char* enclave_file, metadata_t *m
     return SGX_SUCCESS;
 }
 
-#ifdef VALIDATION_HOOKS
 /*
-VALIDATION HOOK: Obtain the file handle associated with the enclave to which an address is mapped.
 
 Parameters:
     virt_addr (void *): the virtual address for which you want the enclave's handle
@@ -319,4 +332,3 @@ extern "C" sgx_status_t sgx_get_enclave_file_handle(void* virt_addr, int* enclav
         return SGX_ERROR_INVALID_PARAMETER;
     return SGX_SUCCESS;
 }
-#endif

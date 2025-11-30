@@ -1838,9 +1838,7 @@ uint32_t COMM_API enclave_modify(
 }
 
 
-#ifdef VALIDATION_HOOKS
 /*
-VALIDATION HOOK: Obtain the file handle associated with the enclave to which an address is mapped.
 
 Parameters:
     virt_addr (void *): the virtual address for which you want the enclave's handle
@@ -1871,5 +1869,4 @@ extern "C" uint32_t COMM_API enclave_get_file_handle(void* virt_addr, int* encla
     }
     return ENCLAVE_ERROR_SUCCESS;
 }
-#endif
 
